@@ -1,0 +1,15 @@
+* { box-sizing: border-box; }
+body { font-family: Arial, Helvetica, sans-serif; margin: 0; padding: 16px; background: #f7f7f8; }
+.container { max-width: 1000px; margin: 0 auto; }
+.header { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px }
+.product-grid { display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; }
+.card { background:white; padding:12px; border-radius:6px; box-shadow:0 1px 3px rgba(0,0,0,0.08) }
+.form-row { margin-bottom:8px }
+.input, select, textarea { width:100%; padding:8px; border:1px solid #ccc; border-radius:4px }
+.button { padding:8px 12px; border:none; background:#1976d2; color:white; border-radius:4px; cursor:pointer }
+.button.secondary { background:#6c757d }
+.pagination { display:flex; gap:8px; align-items:center; margin-top:12px }
+.small { font-size:0.9rem }
+.search-filter { display:flex; gap:8px; margin-bottom:12px }
+@media (max-width:800px){ .product-grid{ grid-template-columns: repeat(2,1fr) } }
+@media (max-width:480px){ .product-grid{ grid-template-columns: 1fr } .search-filter{flex-direction:column} }

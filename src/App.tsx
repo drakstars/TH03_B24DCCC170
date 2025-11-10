@@ -1,27 +1,26 @@
 import React from 'react'
 import { Routes, Route, Link } from 'react-router-dom'
 import Home from './pages/Home'
-import ProductDetail from './pages/ProductDetail'
-import AddProduct from './pages/AddProduct'
-import EditProduct from './pages/EditProduct'
+import ProductDetailsPage from './pages/ProductDetailsPage'
+import AddProductPage from './pages/AddProductPage'
+import EditProductPage from './pages/EditProductPage'
 
-export default function App() {
+export default function App(){
   return (
-    <div>
-      <header style={{ padding: 16, borderBottom: '1px solid #ddd' }}>
-        <nav style={{ display: 'flex', gap: 12 }}>
-          <Link to="/">Home</Link>
-          <Link to="/add">Add Product</Link>
+    <div className="container">
+      <header className="header">
+        <h1><Link to="/">Product Manager</Link></h1>
+        <nav>
+          <Link to="/add" className="button">Thêm sản phẩm</Link>
         </nav>
       </header>
-      <main style={{ padding: 16 }}>
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/products/:id" element={<ProductDetail />} />
-          <Route path="/add" element={<AddProduct />} />
-          <Route path="/edit/:id" element={<EditProduct />} />
-        </Routes>
-      </main>
+
+      <Routes>
+        <Route path="/" element={<Home/>} />
+        <Route path="/products/:id" element={<ProductDetailsPage/>} />
+        <Route path="/add" element={<AddProductPage/>} />
+        <Route path="/edit/:id" element={<EditProductPage/>} />
+      </Routes>
     </div>
   )
 }

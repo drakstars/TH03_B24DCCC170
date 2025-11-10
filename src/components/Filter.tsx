@@ -1,33 +1,17 @@
 import React from 'react'
-import { Category } from '../types/Product'
+import { Category } from '../types'
 
-export default function Filter({
-  category,
-  onCategoryChange,
-  minPrice,
-  maxPrice,
-  onMinChange,
-  onMaxChange
-}: {
-  category: string
-  onCategoryChange: (v: string) => void
-  minPrice: number | ''
-  maxPrice: number | ''
-  onMinChange: (v: number | '') => void
-  onMaxChange: (v: number | '') => void
-}) {
-  const categories: Category[] = ['Điện tử', 'Quần áo', 'Đồ ăn', 'Sách', 'Khác']
+const categories: (Category|'')[] = ['', 'Điện tử','Quần áo','Đồ ăn','Sách','Khác']
+
+export default function Filter({ cat, setCat, min, setMin, max, setMax }:{ cat:string, setCat:(s:string)=>void, min:string, setMin:(s:string)=>void, max:string, setMax:(s:string)=>void }){
   return (
-    <div style={{ display: 'flex', gap: 8 }}>
-      <select value={category} onChange={(e) => onCategoryChange(e.target.value)}>
-        <option value="">-- All --</option>
-        {categories.map((c) => (
-          <option key={c} value={c}>{c}</option>
-        ))}
+    <div style={{display:'flex', gap:8}}>
+      <select className="input" value={cat} onChange={e=>setCat(e.target.value)}>
+        <option value="">Tất cả danh mục</option>
+        {categories.filter(Boolean).map(c=> <option key={c} value={c}>{c}</option>)}
       </select>
-
-      <input placeholder="Min giá" type="number" value={minPrice as any} onChange={(e) => onMinChange(e.target.value === '' ? '' : Number(e.target.value))} />
-      <input placeholder="Max giá" type="number" value={maxPrice as any} onChange={(e) => onMaxChange(e.target.value === '' ? '' : Number(e.target.value))} />
+      <input className="input" placeholder="Giá min" value={min} onChange={e=>setMin(e.target.value)} />
+      <input className="input" placeholder="Giá max" value={max} onChange={e=>setMax(e.target.value)} />
     </div>
   )
 }

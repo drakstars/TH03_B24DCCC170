@@ -1,12 +1,7 @@
 import React from 'react'
 
-export default function SearchBar({ value, onChange }: { value: string; onChange: (v: string) => void }) {
+export default function SearchBar({ value, onChange }:{ value:string, onChange:(v:string)=>void }){
   return (
-    <input
-      placeholder="Tìm kiếm theo tên..."
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-      style={{ flex: 1 }}
-    />
+    <input className="input" placeholder="Tìm theo tên..." value={value} onChange={e=>onChange(e.target.value)} />
   )
 }

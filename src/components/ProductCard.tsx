@@ -1,21 +1,22 @@
 import React from 'react'
-import { Product } from '../types/Product'
-import { Link } from 'react-router-dom'
+import { Product } from '../types'
+import { Link, useNavigate } from 'react-router-dom'
+import { useProducts } from '../context/ProductContext'
 
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({ p }: { p: Product }){
+  const { dispatch } = useProducts()
+  const navigate = useNavigate()
   return (
-    <div style={{ border: '1px solid #ddd', padding: 12, borderRadius: 6 }}>
-      <h3 style={{ margin: '0 0 8px' }}>{product.ten}</h3>
-      <div>Giá: {product.gia.toLocaleString()} VND</div>
-      <div>Danh mục: {product.danhMuc}</div>
-      <div>Số lượng: {product.soLuong}</div>
-      <div style={{ marginTop: 8, display: 'flex', gap: 8 }}>
-        <Link to={`/products/${product.id}`}>
-          <button>View</button>
-        </Link>
-        <Link to={`/edit/${product.id}`}>
-          <button>Edit</button>
-        </Link>
+    <div className="card">
+      <h3>{p.ten}</h3>
+      <p className="small">{p.danhMuc} • {p.soLuong} sản phẩm</p>
+      <p style={{fontWeight:600}}>{p.gia.toLocaleString('vi-VN')} ₫</p>
+      <div style={{display:'flex', gap:8, marginTop:8}}>
+        <button className="button" onClick={()=>navigate(`/products/${p.id}`)}>Xem</button>
+        <Link to={`/edit/${p.id}`} className="button secondary">Sửa</Link>
+        <button className="button secondary" onClick={()=>{
+          if(confirm('Bạn có chắc muốn xóa?')) dispatch({type:'delete', payload: p.id})
+        }}>Xóa</button>
       </div>
     </div>
   )

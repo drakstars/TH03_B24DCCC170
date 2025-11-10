@@ -1,16 +1,14 @@
 import React from 'react'
 
-export default function Pagination({ current, total, onChange }: { current: number; total: number; onChange: (p: number) => void }) {
-  const pages = Array.from({ length: total }, (_, i) => i + 1)
+export default function Pagination({ page, setPage, totalPages }:{ page:number, setPage:(n:number)=>void, totalPages:number }){
+  const pages = Array.from({length: totalPages}, (_,i)=>i+1)
   return (
-    <div style={{ marginTop: 16, display: 'flex', gap: 8, alignItems: 'center' }}>
-      <button onClick={() => onChange(Math.max(1, current - 1))} disabled={current === 1}>Previous</button>
-      {pages.map((p) => (
-        <button key={p} onClick={() => onChange(p)} style={{ fontWeight: p === current ? 'bold' : 'normal' }}>
-          {p}
-        </button>
+    <div className="pagination">
+      <button className="button" onClick={()=>setPage(Math.max(1, page-1))} disabled={page===1}>Previous</button>
+      {pages.map(p=> (
+        <button key={p} className={`button ${p===page? 'secondary':''}`} onClick={()=>setPage(p)}>{p}</button>
       ))}
-      <button onClick={() => onChange(Math.min(total, current + 1))} disabled={current === total}>Next</button>
+      <button className="button" onClick={()=>setPage(Math.min(totalPages, page+1))} disabled={page===totalPages}>Next</button>
     </div>
   )
 }
